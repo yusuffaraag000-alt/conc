@@ -1,0 +1,9 @@
+Add the actual project files here:
+- model.obj
+- model.mtl
+- all texture image files referenced by model.mtl
+- building-hero.jpg
+- gallery-1.jpg, gallery-2.jpg, gallery-3.jpg
+- video-cover.jpg
+Replace/add article images as referenced by the article HTML files.
+Keep filenames and texture subfolders consistent with the HTML and MTL paths.

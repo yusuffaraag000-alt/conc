@@ -1,0 +1,1 @@
+Copy model.obj, model.mtl, and all referenced texture images into this folder. Do not rename the files unless you also update model.html.

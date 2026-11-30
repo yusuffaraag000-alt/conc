@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08244a">
+  <meta name="color-scheme" content="light">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Academic civil engineering concrete building project presentation.">
+  <title>Concrete Building Project | Civil Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Project home">
+        <span class="brand-mark"><svg viewBox="0 0 90 80" aria-hidden="true"><path d="M8 69V38l12-9v40M26 69V17l12-9v61M44 69V29l12-10v50M62 69V7l12 9v53M4 70h82" /></svg></span>
+        <span>Concrete<br>Building Project</span>
+      </a>
+      <div class="side-rule"></div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home"><span class="nav-icon">⌂</span>Home</a>
+        <a class="nav-link" href="model.html"><span class="nav-icon">◇</span>3D Model</a>
+        <a class="nav-link" href="gallery.html"><span class="nav-icon">▧</span>Gallery</a>
+        <a class="nav-link" href="videos.html"><span class="nav-icon">▷</span>Videos</a>
+        <a class="nav-link" href="articles.html"><span class="nav-icon">▤</span>Articles</a>
+        <a class="nav-link" href="about.html"><span class="nav-icon">ⓘ</span>About</a>
+        <a class="nav-link" href="contact.html"><span class="nav-icon">✉</span>Contact</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="blueprint-mini" aria-hidden="true">⌁</div>
+        <span>Engineering Project<br><b>2026</b></span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="top-kicker"><span></span> Design&nbsp; · &nbsp;Build&nbsp; · &nbsp;Innovate</div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" aria-label="Toggle theme">☾</button>
+          <label class="search-box"><input id="siteSearch" type="search" placeholder="Search the project..." aria-label="Search the project"><span>⌕</span></label>
+          <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+        </div>
+      </header>
+
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">CIVIL ENGINEERING PROJECT</p>
+          <h1>Concrete Building<br>Project</h1>
+          <p class="hero-subtitle">A study of structural design, construction and modern building systems.</p>
+          <a class="primary-button" href="#about">Explore Project <span>›</span></a>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/building-hero.jpg" alt="Architectural view of a modern concrete building" onerror="this.style.display='none'">
+          <div class="hero-placeholder"><span>PROJECT<br>OVERVIEW</span></div>
+        </div>
+        <div class="hero-blueprint" aria-hidden="true"></div>
+      </section>
+
+      <section class="overview-grid section-wrap" aria-label="Project overview">
+        <article class="panel model-panel" id="model">
+          <div class="panel-heading"><h2><span class="heading-icon">◇</span> 3D Model Viewer</h2><span class="small-note">Interactive model</span></div>
+          <div class="model-stage" id="modelStage">
+            <div id="homeModelViewer" aria-label="Interactive 3D building model"></div>
+            <div class="home-model-status" id="homeModelStatus">Loading 3D model…</div>
+            <div class="model-controls">
+              <button id="homeResetModel" type="button" title="Reset view">↻</button>
+              <button id="homeZoomModel" type="button" title="Zoom in">＋</button>
+            </div>
+          </div>
+          <div class="model-footer"><span>Drag to rotate · Scroll to zoom</span><a href="model.html">Open full viewer ↗</a></div>
+        </article>
+
+        <article class="panel info-panel" id="about">
+          <div class="panel-heading"><h2><span class="heading-icon">●</span> Project Information</h2></div>
+          <div class="info-layout">
+            <dl class="spec-list">
+              <div><dt>Building Type</dt><dd>Commercial / Academic</dd></div>
+              <div><dt>Number of Floors</dt><dd>G + 4</dd></div>
+              <div><dt>Total Built-up Area</dt><dd>2,500 m²</dd></div>
+              <div><dt>Structural System</dt><dd>R.C. Frame</dd></div>
+              <div><dt>Concrete Grade</dt><dd>To be specified</dd></div>
+            </dl>
+            <div class="about-copy"><h3>About the Project</h3><p>A detailed academic presentation of the building, its structural system, construction stages and key engineering considerations.</p><a class="text-link" href="articles.html">Read project notes <span>›</span></a></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="content-grid section-wrap">
+        <article class="panel gallery-panel" id="gallery">
+          <div class="panel-heading"><h2><span class="heading-icon">▧</span> Gallery</h2><a href="gallery.html" class="view-link">View all ↗</a></div>
+          <div class="gallery-grid">
+            <button class="gallery-image" data-image="assets/gallery-1.jpg" aria-label="Open gallery image 1"><img src="assets/gallery-1.jpg" alt="Building exterior view" onerror="this.parentElement.classList.add('image-fallback')"></button>
+            <button class="gallery-image" data-image="assets/gallery-2.jpg" aria-label="Open gallery image 2"><img src="assets/gallery-2.jpg" alt="Concrete structure" onerror="this.parentElement.classList.add('image-fallback')"></button>
+            <button class="gallery-image" data-image="assets/gallery-3.jpg" aria-label="Open gallery image 3"><img src="assets/gallery-3.jpg" alt="Building construction detail" onerror="this.parentElement.classList.add('image-fallback')"></button>
+          </div>
+          <p class="asset-hint">Replace the sample image files in <code>assets</code> with your project photos.</p>
+        </article>
+
+        <article class="panel videos-panel" id="videos">
+          <div class="panel-heading"><h2><span class="heading-icon">▷</span> Videos</h2><a href="videos.html" class="view-link">View all ↗</a></div>
+          <button class="video-cover" id="videoOpen" aria-label="Play project video">
+            <img src="assets/video-cover.jpg" alt="Construction progress video cover" onerror="this.style.display='none'">
+            <span class="video-fallback">CONSTRUCTION<br>PROCESS</span><span class="play-button">▶</span>
+          </button>
+          <p class="asset-hint">Set your video URL in <code>script.js</code>.</p>
+        </article>
+
+        <article class="panel articles-panel" id="articles">
+          <div class="panel-heading"><h2><span class="heading-icon">▤</span> Articles</h2><a href="articles.html" class="view-link">View all ↗</a></div>
+          <a class="article-card" href="article-concrete.html">
+            <div class="article-thumb"><span>R.C.<br>FRAME</span></div>
+            <div><h3>The Role of Reinforced Concrete in Modern Construction</h3><p>An overview of concrete, reinforcement and their contribution to structural performance.</p><small>PROJECT NOTES · 5 MIN READ</small></div>
+          </a>
+          <a class="article-card second-article" href="article-concrete.html">
+            <div class="article-thumb blueprint-thumb"><span>STRUCTURAL<br>DESIGN</span></div>
+            <div><h3>Understanding the Structural System</h3><p>Key elements and load transfer through the building structure.</p><small>ENGINEERING · 4 MIN READ</small></div>
+          </a>
+        </article>
+      </section>
+
+      <section class="detail-strip section-wrap" id="contact">
+        <div><p class="eyebrow">HAVE A QUESTION?</p><h2>Explore the engineering behind the structure.</h2><p>Project details, drawings and supporting materials in one place.</p></div>
+        <a class="primary-button" href="mailto:project@example.com">Contact the team <span>›</span></a>
+      </section>
+
+      <footer class="footer"><span>© 2026 Concrete Building Project</span><span>Academic Civil Engineering Presentation</span><span>Design · Build · Innovate</span></footer>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button><img id="lightboxImage" alt="Selected project image"></div>
+  <div class="video-modal" id="videoModal" aria-hidden="true"><button class="lightbox-close" id="videoClose" aria-label="Close">×</button><div class="video-message">Add your video URL in <code>script.js</code> to connect this section.</div></div>
+  <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
+    import { MTLLoader } from 'three/addons/loaders/MTLLoader.js';
+
+    const host = document.getElementById('homeModelViewer');
+    const status = document.getElementById('homeModelStatus');
+    let camera, controls, model, renderer;
+
+    function showStatus(message) {
+      status.textContent = message;
+      status.hidden = false;
+    }
+
+    try {
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xeaf0f7);
+      camera = new THREE.PerspectiveCamera(38, 1, 0.01, 100000);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+      host.appendChild(renderer.domElement);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x8192a8, 2));
+      const key = new THREE.DirectionalLight(0xffffff, 2.5);
+      key.position.set(10, 18, 12);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xd9e8ff, 1.2);
+      fill.position.set(-10, 7, -8);
+      scene.add(fill);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.0;
+
+      function resize() {
+        const w = Math.max(host.clientWidth, 1);
+        const h = Math.max(host.clientHeight, 1);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      new ResizeObserver(resize).observe(host);
+      resize();
+
+      showStatus('Loading building model…');
+      const manager = new THREE.LoadingManager();
+      const mtlLoader = new MTLLoader(manager);
+      mtlLoader.setPath('assets/');
+      mtlLoader.setResourcePath('assets/');
+      mtlLoader.load('model.mtl', materials => {
+        materials.preload();
+        const objLoader = new OBJLoader(manager);
+        objLoader.setMaterials(materials);
+        objLoader.setPath('assets/');
+        objLoader.load('model.obj', object => {
+          model = object;
+          const bounds = new THREE.Box3().setFromObject(model);
+          const size = bounds.getSize(new THREE.Vector3());
+          const center = bounds.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z);
+          if (!Number.isFinite(maxDim) || maxDim <= 0) {
+            showStatus('The model file contains no visible geometry.');
+            return;
+          }
+          model.position.sub(center);
+          model.traverse(child => {
+            if (!child.isMesh) return;
+            child.castShadow = true;
+            child.receiveShadow = true;
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach(mat => { if (mat) { mat.side = THREE.DoubleSide; mat.needsUpdate = true; } });
+            if (!child.geometry.attributes.normal) child.geometry.computeVertexNormals();
+          });
+          scene.add(model);
+          const distance = (maxDim / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.8;
+          camera.near = Math.max(maxDim / 10000, 0.001);
+          camera.far = maxDim * 100;
+          camera.position.set(distance, distance * 0.7, distance * 1.2);
+          camera.updateProjectionMatrix();
+          controls.target.set(0, 0, 0);
+          controls.minDistance = Math.max(maxDim * 0.02, 0.01);
+          controls.maxDistance = maxDim * 25;
+          controls.update();
+          status.hidden = true;
+        }, undefined, () => showStatus('Could not load model.obj. Check the file name and assets folder.'));
+      }, undefined, () => showStatus('Could not load model.mtl. Check that it is inside assets/.'));
+
+      document.getElementById('homeResetModel').addEventListener('click', () => {
+        if (!model) return;
+        const bounds = new THREE.Box3().setFromObject(model);
+        const size = bounds.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z);
+        const distance = (maxDim / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.8;
+        camera.position.set(distance, distance * 0.7, distance * 1.2);
+        controls.target.set(0, 0, 0);
+        controls.update();
+      });
+      document.getElementById('homeZoomModel').addEventListener('click', () => {
+        if (!camera) return;
+        camera.position.multiplyScalar(0.82);
+        controls.update();
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+    } catch (error) {
+      showStatus('Your browser could not start the 3D viewer. Try updating the browser or enabling hardware acceleration.');
+      console.error(error);
+    }
+  </script>
+  <script src="script.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
