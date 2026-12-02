@@ -156,7 +156,6 @@
           const host = document.getElementById("viewer");
           const status = document.getElementById("viewerStatus");
           const stateLabel = document.getElementById("modelState");
-
           const scene = new THREE.Scene();
           scene.background = new THREE.Color(0xf0f4f9);
 
@@ -219,31 +218,23 @@
           let initialCamera = new THREE.Vector3();
           let initialTarget = new THREE.Vector3();
 
-          function showError(title, message) {
+          function showError(message) {
             status.hidden = false;
-            status.innerHTML = `<div>
-              <strong>${title}</strong>
-              ${message}
-              <br><br>
-              راجع <b>Console</b> في المتصفح (F12) لتفاصيل أكتر.
-              <br>
-              تأكد إن <code>assets/model.obj</code> و <code>assets/model.mtl</code>
-              والـ textures كلها موجودة بنفس الأسماء.
-            </div>`;
-            stateLabel.textContent = "MODEL ERROR";
-            console.error(title, message);
+            status.innerHTML = `<div><strong>Could not load the 3D model</strong>${message}<br><br>Check that <code>assets/model.obj</code> and <code>assets/model.mtl</code> exist and that filenames match exactly.</div>`;
+            stateLabel.textContent = "MODEL NOT FOUND";
           }
-
           function frameModel(object) {
             const bounds = new THREE.Box3().setFromObject(object);
             const size = bounds.getSize(new THREE.Vector3());
             const center = bounds.getCenter(new THREE.Vector3());
             const maxDim = Math.max(size.x, size.y, size.z);
-            if (!Number.isFinite(maxDim) || maxDim <= 0) {
-              throw new Error("الـ OBJ مفيش فيه geometry صالحة.");
-            }
+            if (!Number.isFinite(maxDim) || maxDim <= 0)
+              throw new Error(
+                "The OBJ file appears to contain no usable geometry.",
+              );
             object.position.sub(center);
 
+            // Place the ground below the model, regardless of its original origin.
             ground.position.y = -size.y * 0.5 - Math.max(size.y * 0.003, 0.01);
             const fov = camera.fov * (Math.PI / 180);
             const distance = (maxDim / 2 / Math.tan(fov / 2)) * 1.55;
@@ -262,14 +253,10 @@
             initialCamera.copy(camera.position);
             initialTarget.copy(controls.target);
           }
-
           function setModelMaterials() {
             originalMaterials = [];
-            let meshCount = 0;
-            let textureCount = 0;
             modelRoot.traverse((child) => {
               if (!child.isMesh) return;
-              meshCount++;
               child.castShadow = true;
               child.receiveShadow = true;
               const mats = Array.isArray(child.material)
@@ -283,100 +270,58 @@
                 });
                 mat.side = THREE.DoubleSide;
                 mat.needsUpdate = true;
-
-                if (mat.map) {
-                  textureCount++;
-                  console.log(
-                    `✅ Texture loaded: ${mat.name || "unnamed"}`,
-                    mat.map.image?.src || "no-src",
-                  );
-                } else {
-                  console.warn(
-                    `⚠️ Material "${mat.name || "unnamed"}" has NO texture (map). ` +
-                      `Color: #${mat.color?.getHexString?.() || "?"}`,
-                  );
-                }
               });
               if (!child.geometry.attributes.normal)
                 child.geometry.computeVertexNormals();
             });
-            console.log(
-              `📦 Model: ${meshCount} meshes, ${textureCount} textures loaded`,
-            );
-            if (textureCount === 0) {
-              console.warn(
-                "⚠️ مفيش أي texture اتحمّل. الـ MTL ممكن يكون مش بيشاور على ملفات صور، أو المسارات غلط.",
-              );
-            }
           }
-
           async function loadModel() {
             const manager = new THREE.LoadingManager();
             manager.onProgress = (url, loaded, total) => {
               stateLabel.textContent = `LOADING ${Math.round((loaded / total) * 100)}%`;
-              console.log(`📥 Loading (${loaded}/${total}):`, url);
             };
-            manager.onError = (url) => {
-              console.error(`❌ Failed to load: ${url}`);
-            };
-
             const mtlLoader = new MTLLoader(manager);
             mtlLoader.setPath("assets/");
             mtlLoader.setResourcePath("assets/");
-
             mtlLoader.load(
               "model.mtl",
               (materials) => {
-                console.log("✅ MTL loaded:", materials);
                 materials.preload();
-
                 const objLoader = new OBJLoader(manager);
                 objLoader.setMaterials(materials);
                 objLoader.setPath("assets/");
-
                 objLoader.load(
                   "model.obj",
                   (object) => {
-                    console.log("✅ OBJ loaded:", object);
                     modelRoot = object;
                     scene.add(modelRoot);
                     setModelMaterials();
                     try {
                       frameModel(modelRoot);
                     } catch (error) {
-                      showError("خطأ في إطار الموديل", error.message);
+                      showError(error.message);
                       return;
                     }
                     status.hidden = true;
                     stateLabel.textContent = "MODEL LOADED";
-                    console.log("🎉 Model fully loaded and framed");
                   },
                   (xhr) => {
-                    if (xhr.total) {
-                      const pct = Math.round((xhr.loaded / xhr.total) * 100);
-                      stateLabel.textContent = `GEOMETRY ${pct}%`;
-                    }
+                    if (xhr.total)
+                      stateLabel.textContent = `GEOMETRY ${Math.round((xhr.loaded / xhr.total) * 100)}%`;
                   },
-                  (error) => {
+                  (error) =>
                     showError(
-                      "فشل تحميل ملف OBJ",
-                      `المسار: assets/model.obj<br>الخطأ: ${error?.message || error}`,
-                    );
-                  },
+                      "The OBJ file could not be read. Verify the file and its MTL references.",
+                    ),
                 );
               },
-              (progress) => {
-                console.log("MTL progress:", progress);
-              },
-              (error) => {
+              undefined,
+              (error) =>
                 showError(
-                  "فشل تحميل ملف MTL",
-                  `المسار: assets/model.mtl<br>الخطأ: ${error?.message || error}`,
-                );
-              },
+                  "The MTL material file could not be loaded. Check its name and texture paths.",
+                ),
             );
           }
-
           loadModel();
 
           document.getElementById("resetView").addEventListener("click", () => {
@@ -385,7 +330,6 @@
             controls.target.copy(initialTarget);
             controls.update();
           });
-
           document
             .getElementById("autoRotate")
             .addEventListener("click", (event) => {
@@ -394,7 +338,6 @@
               controls.autoRotateSpeed = 1.0;
               event.currentTarget.textContent = `◎ Auto rotate: ${autoRotate ? "on" : "off"}`;
             });
-
           document
             .getElementById("wireframe")
             .addEventListener("click", (event) => {
@@ -407,7 +350,6 @@
                 ? "▦ Solid view"
                 : "▦ Wireframe";
             });
-
           document
             .getElementById("fullscreen")
             .addEventListener("click", async () => {

@@ -712,112 +712,59 @@ body.dark {
     width: 55%;
   }
 }
-
-/* ============================================
-   MOBILE — Sidebar دائماً ظاهر (200px)
-   ============================================ */
 @media (max-width: 720px) {
   .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+    width: 245px;
+    box-shadow: 8px 0 25px #00152d30;
+  }
+  .sidebar.open {
     transform: translateX(0);
-    width: 200px;
-    padding: 22px 10px 14px;
-    box-shadow: 4px 0 15px #00152d20;
   }
-
-  .sidebar .brand {
-    font-size: 15px;
-    line-height: 1.15;
-  }
-
-  .sidebar .brand-mark {
-    width: 70px;
-    height: 57px;
-  }
-
-  .sidebar .side-rule {
-    margin: 22px 8px 18px;
-  }
-
-  .side-nav {
-    gap: 6px;
-  }
-
-  .nav-link {
-    height: 42px;
-    padding: 0 10px;
-    gap: 10px;
-    font-size: 12px;
-    border-radius: 21px;
-  }
-
-  .nav-icon {
-    font-size: 18px;
-    width: 18px;
-  }
-
-  .sidebar-bottom {
-    font-size: 10px;
-  }
-
-  .blueprint-mini {
-    height: 50px;
-    font-size: 45px;
-  }
-
   .main-content {
-    margin-left: 200px;
+    margin-left: 0;
   }
-
-  .menu-toggle {
-    display: none;
-  }
-
   .topbar {
     height: 64px;
     padding: 0 16px;
   }
-
   .top-kicker {
-    font-size: 12px;
+    font-size: 13px;
   }
-
   .top-kicker span {
     width: 24px;
     margin-right: 7px;
   }
-
   .search-box {
-    width: min(38vw, 170px);
+    width: min(42vw, 180px);
     height: 36px;
   }
-
   .search-box input {
     font-size: 12px;
   }
-
   .top-actions {
     gap: 7px;
   }
-
+  .menu-toggle {
+    display: block;
+    font-size: 21px;
+  }
   .hero {
     min-height: 420px;
     align-items: flex-start;
     padding: 34px 22px;
   }
-
   .hero-copy {
     width: 100%;
     max-width: 430px;
   }
-
   .hero h1 {
     font-size: 45px;
   }
-
   .hero-subtitle {
     max-width: 310px;
   }
-
   .hero-visual {
     width: 100%;
     height: 48%;
@@ -825,75 +772,59 @@ body.dark {
     bottom: 0;
     opacity: 0.8;
   }
-
   .hero-visual img {
     mask-image: linear-gradient(0deg, #000 0%, transparent 100%);
     object-position: center;
   }
-
   .hero-placeholder {
     font-size: 17px;
   }
-
   .hero-blueprint {
     display: none;
   }
-
   .section-wrap {
     margin: 13px;
   }
-
   .panel {
     padding: 13px;
   }
-
   .panel-heading h2 {
     font-size: 17px;
   }
-
   .model-stage {
     height: 210px;
   }
-
   .info-layout {
     grid-template-columns: 1fr;
     gap: 12px;
   }
-
   .about-copy {
     border-left: 0;
     border-top: 1px solid var(--line);
     padding: 13px 0 0;
   }
-
   .content-grid {
     grid-template-columns: 1fr;
   }
-
   .articles-panel {
     grid-column: auto;
   }
-
   .gallery-image {
     height: 115px;
   }
-
   .video-cover {
     height: 180px;
   }
-
   .detail-strip {
     align-items: flex-start;
     flex-direction: column;
     padding: 18px;
   }
-
   .footer {
     flex-direction: column;
     text-align: center;
     gap: 7px;
   }
-
   .small-note {
     font-size: 10px;
   }
@@ -1585,8 +1516,8 @@ button {
     z-index: 1000;
   }
   .main-content {
-    width: calc(100% - 200px);
-    margin-left: 200px;
+    width: 100%;
+    margin-left: 0;
   }
   .topbar {
     gap: 10px;
