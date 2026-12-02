@@ -1,11 +1,11 @@
-# Blender 4.5.1 LTS MTL File: 'concrete_frame.blend'
+# Blender 4.5.1 LTS MTL File: 'FINAL.blend'
 # www.blender.org
 
-newmtl Concrete_Raw
-Ns 22.499992
+newmtl Unfinished_Reinforced_Concrete
+Ns 250.000000
 Ka 1.000000 1.000000 1.000000
-Kd 0.720000 0.720000 0.700000
-Ks 0.050000 0.050000 0.050000
+Kd 0.800000 0.800000 0.800000
+Ks 0.180000 0.180000 0.180000
 Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
