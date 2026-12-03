@@ -7,29 +7,55 @@
   const $ = (selector, scope = document) => scope.querySelector(selector);
   const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
 
-  /* ---------- الشريط الجانبي ---------- */
+  /* ---------- القائمة الجانبية للموبايل والتابلت ---------- */
   const sidebar = $("#sidebar");
   const menuToggle = $("#menuToggle");
+  const mobileMenu = window.matchMedia("(max-width: 1100px)");
+
+  let menuBackdrop = $(".menu-backdrop");
+  if (!menuBackdrop) {
+    menuBackdrop = document.createElement("div");
+    menuBackdrop.className = "menu-backdrop";
+    menuBackdrop.setAttribute("aria-hidden", "true");
+    document.body.appendChild(menuBackdrop);
+  }
+
+  const closeMenu = () => {
+    sidebar?.classList.remove("open");
+    document.body.classList.remove("menu-open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  };
+
+  const openMenu = () => {
+    if (!mobileMenu.matches || !sidebar) return;
+    sidebar.classList.add("open");
+    document.body.classList.add("menu-open");
+    menuToggle?.setAttribute("aria-expanded", "true");
+  };
+
+  menuToggle?.setAttribute("aria-controls", "sidebar");
+  menuToggle?.setAttribute("aria-expanded", "false");
 
   menuToggle?.addEventListener("click", () => {
-    const opened = sidebar?.classList.toggle("open") ?? false;
-    menuToggle.setAttribute("aria-expanded", String(opened));
+    if (sidebar?.classList.contains("open")) closeMenu();
+    else openMenu();
   });
 
-  $$(".nav-link").forEach((link) =>
-    link.addEventListener("click", () => {
-      sidebar?.classList.remove("open");
-      menuToggle?.setAttribute("aria-expanded", "false");
-    }),
-  );
-  /* أضيفي هذا داخل script.js بعد تعريف menuToggle */
-function syncMenuVisibility() {
-  if (!menuToggle) return;
-  const sidebarHidden = getComputedStyle(sidebar).transform !== "none";
-  menuToggle.style.display = sidebarHidden ? "block" : "none";
-}
-window.addEventListener("resize", syncMenuVisibility);
-syncMenuVisibility();
+  menuBackdrop.addEventListener("click", closeMenu);
+
+  $$(".nav-link").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  const handleMenuBreakpoint = () => {
+    if (!mobileMenu.matches) closeMenu();
+  };
+
+  if (mobileMenu.addEventListener) {
+    mobileMenu.addEventListener("change", handleMenuBreakpoint);
+  } else {
+    window.addEventListener("resize", handleMenuBreakpoint);
+  }
 
   /* ---------- تبديل المظهر ---------- */
   const themeToggle = $("#themeToggle");
@@ -117,7 +143,7 @@ syncMenuVisibility();
     if (e.key !== "Escape") return;
     lightbox?.classList.remove("open");
     videoModal?.classList.remove("open");
-    sidebar?.classList.remove("open");
+    closeMenu();
   });
 
   /* ---------- انتقال الصفحات ---------- */
