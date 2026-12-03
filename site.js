@@ -1,4 +1,4 @@
-/* Smooth same-site page transitions */
+/* انتقالات سلسة بين صفحات الموقع */
 (() => {
   document.body.classList.add("page-enter");
   const internal = (link) => {

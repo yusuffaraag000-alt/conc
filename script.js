@@ -1,12 +1,16 @@
-/* Shared interactions for the project website. Safe on every page. */
+/* ============================================================
+   التفاعلات المشتركة لموقع المشروع — آمنة في كل الصفحات
+   ============================================================ */
 (() => {
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => [
-    ...scope.querySelectorAll(selector),
-  ];
+  "use strict";
 
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+
+  /* ---------- الشريط الجانبي ---------- */
   const sidebar = $("#sidebar");
   const menuToggle = $("#menuToggle");
+
   menuToggle?.addEventListener("click", () => {
     const opened = sidebar?.classList.toggle("open") ?? false;
     menuToggle.setAttribute("aria-expanded", String(opened));
@@ -19,83 +23,95 @@
     }),
   );
 
+  /* ---------- تبديل المظهر ---------- */
   const themeToggle = $("#themeToggle");
+  const STORAGE_KEY = "project-theme";
+
+  const applyTheme = (dark) => {
+    document.body.classList.toggle("dark", dark);
+    if (themeToggle) themeToggle.textContent = dark ? "☀" : "☾";
+  };
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved === "dark") applyTheme(true);
+  } catch (_) {}
+
   themeToggle?.addEventListener("click", () => {
     const dark = document.body.classList.toggle("dark");
     themeToggle.textContent = dark ? "☀" : "☾";
-    themeToggle.setAttribute("aria-pressed", String(dark));
+    try {
+      localStorage.setItem(STORAGE_KEY, dark ? "dark" : "light");
+    } catch (_) {}
   });
 
-  const search = $("#siteSearch");
-  search?.addEventListener("input", () => {
-    const term = search.value.trim().toLocaleLowerCase();
-    const targets = $$(
-      ".searchable, .gallery-card, .article-card, .video-card, .content-panel, .article-list-card",
-    );
-    targets.forEach((el) => {
-      const match = !term || el.textContent.toLocaleLowerCase().includes(term);
-      el.hidden = !match;
+  /* ---------- البحث الفوري ---------- */
+  const searchInput = $("#siteSearch");
+  searchInput?.addEventListener("input", (e) => {
+    const q = (e.target.value || "").toLowerCase().trim();
+    $$(".content-panel,.article-list-card,.video-card,.panel").forEach((el) => {
+      const match = !q || el.innerText.toLowerCase().includes(q);
+      el.style.outline = q && match ? "2px solid #2d6fb5" : "";
     });
   });
 
+  /* ---------- الصندوق المضيء للصور ---------- */
   const lightbox = $("#lightbox");
   const lightboxImage = $("#lightboxImage");
-  const closeLightbox = () => {
-    lightbox?.classList.remove("open");
-    lightbox?.setAttribute("aria-hidden", "true");
-    if (lightboxImage) lightboxImage.src = "";
-  };
-  $$(".gallery-image").forEach((button) =>
-    button.addEventListener("click", () => {
-      const img = $("img", button);
-      const src = button.dataset.image || img?.currentSrc || img?.src;
+  const lightboxClose = $("#lightboxClose");
+
+  $$(".gallery-image").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const src = btn.dataset.image;
       if (!src || !lightbox || !lightboxImage) return;
       lightboxImage.src = src;
       lightbox.classList.add("open");
       lightbox.setAttribute("aria-hidden", "false");
-    }),
-  );
-  $("#lightboxClose")?.addEventListener("click", closeLightbox);
-  lightbox?.addEventListener("click", (e) => {
-    if (e.target === lightbox) closeLightbox();
+    });
   });
 
+  lightboxClose?.addEventListener("click", () => {
+    lightbox?.classList.remove("open");
+    lightbox?.setAttribute("aria-hidden", "true");
+  });
+
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+  });
+
+  /* ---------- نافذة الفيديو ---------- */
   const videoModal = $("#videoModal");
-  const closeVideo = () => {
+  const videoOpen = $("#videoOpen");
+  const videoClose = $("#videoClose");
+
+  videoOpen?.addEventListener("click", () => {
+    videoModal?.classList.add("open");
+    videoModal?.setAttribute("aria-hidden", "false");
+  });
+
+  videoClose?.addEventListener("click", () => {
     videoModal?.classList.remove("open");
     videoModal?.setAttribute("aria-hidden", "true");
-    const frame = $("iframe", videoModal || document);
-    if (frame) frame.src = "about:blank";
-  };
-  $("#videoClose")?.addEventListener("click", closeVideo);
+  });
+
   videoModal?.addEventListener("click", (e) => {
-    if (e.target === videoModal) closeVideo();
-  });
-  $("#videoOpen")?.addEventListener("click", () => {
-    if (!videoModal) return;
-    videoModal.classList.add("open");
-    videoModal.setAttribute("aria-hidden", "false");
-    const url = document.body.dataset.videoUrl || "";
-    const message = $(".video-message", videoModal);
-    if (message && url) {
-      const frame = document.createElement("iframe");
-      frame.src = url;
-      frame.title = "Project video";
-      frame.loading = "lazy";
-      frame.allow =
-        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.style.cssText =
-        "width:min(88vw,1100px);aspect-ratio:16/9;border:0;border-radius:12px";
-      message.replaceChildren(frame);
+    if (e.target === videoModal) {
+      videoModal.classList.remove("open");
+      videoModal.setAttribute("aria-hidden", "true");
     }
   });
+
+  /* ---------- إغلاق بمفتاح Escape ---------- */
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeLightbox();
-      closeVideo();
-      sidebar?.classList.remove("open");
-    }
+    if (e.key !== "Escape") return;
+    lightbox?.classList.remove("open");
+    videoModal?.classList.remove("open");
+    sidebar?.classList.remove("open");
   });
+
+  /* ---------- انتقال الصفحات ---------- */
+  if (document.body) document.body.classList.add("page-enter");
 })();
