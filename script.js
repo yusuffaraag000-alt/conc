@@ -22,6 +22,14 @@
       menuToggle?.setAttribute("aria-expanded", "false");
     }),
   );
+  /* أضيفي هذا داخل script.js بعد تعريف menuToggle */
+function syncMenuVisibility() {
+  if (!menuToggle) return;
+  const sidebarHidden = getComputedStyle(sidebar).transform !== "none";
+  menuToggle.style.display = sidebarHidden ? "block" : "none";
+}
+window.addEventListener("resize", syncMenuVisibility);
+syncMenuVisibility();
 
   /* ---------- تبديل المظهر ---------- */
   const themeToggle = $("#themeToggle");
